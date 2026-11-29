@@ -1,7 +1,7 @@
 {
-    "description": "Adds icons to the desktop. Fork of the original Desktop Icons extension, with several enhancements .",
-    "name": "Desktop Icons NG (DING)",
+    "description": "Adds icons to the desktop. Fork de l'extension Desktop Icons NG pour l'environement de bureau d'Arrera Blue",
+    "name": "desktop icone",
     "shell-version": ["50", "51"],
-    "uuid": "ding@rastersoft.com",
+    "uuid": "desktop-icone@linux.arrera-software.fr",
     "url": "https://gitlab.com/rastersoft/desktop-icons-ng"
 }
