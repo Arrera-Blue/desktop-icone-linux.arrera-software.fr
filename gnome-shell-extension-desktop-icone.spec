@@ -1,6 +1,6 @@
 Name:           gnome-shell-extension-desktop-icone
 Version:        50
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Adds icons to the desktop (Arrera Blue fork of Desktop Icons NG)
 
 License:        GPL-3.0-or-later
@@ -35,17 +35,6 @@ l'environnement de bureau d'Arrera Blue.
 %install
 %meson_install
 %find_lang ding
-install -d %{buildroot}%{_sysconfdir}/skel/.config/forge/config
-cat << 'EOF' > %{buildroot}%{_sysconfdir}/skel/.config/forge/config/windows.json
-{
-    "overrides": [
-        {
-            "wmTitle": "Desktop Icons",
-            "mode": "float"
-        }
-    ]
-}
-EOF
 
 %files -f ding.lang
 %license COPYING
@@ -53,11 +42,11 @@ EOF
 %{_datadir}/gnome-shell/extensions/desktop-icone@linux.arrera-software.fr/
 %{_datadir}/glib-2.0/schemas/*.gschema.xml
 %{_sysconfdir}/apparmor.d/*
-%dir %{_sysconfdir}/skel/.config
-%dir %{_sysconfdir}/skel/.config/forge
-%dir %{_sysconfdir}/skel/.config/forge/config
-%config(noreplace) %{_sysconfdir}/skel/.config/forge/config/windows.json
 
 %changelog
+* Tue Dec 01 2026 Arrera Blue <contact@arrera-software.fr> - 50-2
+- Handle Forge compatibility directly in emulateX11WindowType.js (prevent always-on-top and hide focus border)
+- Remove obsolete /etc/skel Forge windows.json override
+
 * Sun Nov 29 2026 Arrera Blue <contact@arrera-software.fr> - 50-1
 - Initial RPM package for Arrera Blue

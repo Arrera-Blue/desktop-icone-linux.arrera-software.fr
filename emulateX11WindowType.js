@@ -48,7 +48,27 @@ class ManageWindow {
         this._signalIDs.push(window.connect('notify::title', () => {
             this._parseTitle();
         }));
+        this._signalIDs.push(window.connect('notify::above', () => {
+            if (this._fixed && !this._keepAtTop && this._window.is_above()) {
+                this._window.unmake_above();
+                this._window.lower();
+            }
+            if (this._fixed)
+                this._hideForgeBorder();
+        }));
+        this._signalIDs.push(window.connect('focus', () => {
+            if (this._fixed)
+                this._hideForgeBorder();
+        }));
         this._parseTitle();
+    }
+
+    _hideForgeBorder() {
+        const windowActor = this._window?.get_compositor_private();
+        if (windowActor?.border) {
+            windowActor.border.opacity = 0;
+            windowActor.border.hide();
+        }
     }
 
     _moveIntoPlace() {
@@ -58,6 +78,8 @@ class ManageWindow {
         this._moveIntoPlaceID = GLib.timeout_add(GLib.PRIORITY_LOW, 250, () => {
             if (this._fixed && (this._x !== null) && (this._y !== null))
                 this._window.move_frame(true, this._x, this._y);
+            if (this._fixed)
+                this._hideForgeBorder();
 
             this._moveIntoPlaceID = 0;
             return GLib.SOURCE_REMOVE;
@@ -130,6 +152,10 @@ class ManageWindow {
                     console.log(`Exception ${e.message}.\n${e.stack}`);
                 }
                 this._window.set_type(Meta.WindowType.DESKTOP);
+                if (this._window.is_above())
+                    this._window.unmake_above();
+                this._window.lower();
+                this._hideForgeBorder();
             }
             if (this._keepAtTop !== keepAtTop) {
                 if (this._keepAtTop)
