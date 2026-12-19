@@ -26,7 +26,7 @@ echo ">>> Création de l'archive source : ${TARBALL}"
 git archive --format=tar.gz --prefix="${NAME}-${VERSION}/" -o "${TARBALL}" HEAD
 
 echo ">>> Génération du SRPM..."
-SRPM_PATH=$(rpmbuild -bs "${SPEC_FILE}" --define "_topdir ${RPMBUILD_DIR}" | awk '/Wrote:/ {print $2}')
+SRPM_PATH=$(LC_ALL=C rpmbuild -bs "${SPEC_FILE}" --define "_topdir ${RPMBUILD_DIR}" | awk '/Wrote:/ {print $2}')
 
 if [[ -z "${SRPM_PATH}" || ! -f "${SRPM_PATH}" ]]; then
     echo "Erreur : impossible de trouver le SRPM généré."
