@@ -1,5 +1,19 @@
 # DING Desktop Icons New Generation
 
+> **Fork Arrera Blue.** Basé sur [Desktop Icons NG](https://gitlab.com/rastersoft/desktop-icons-ng) de
+> Sergio Costas (rastersoft), version 51.4.0 (commit `14f167b`). Les changements Arrera se limitent au
+> paquet RPM, à `metadata.json` et à la compatibilité avec Forge dans `emulateX11WindowType.js`.
+>
+> Pour récupérer une nouvelle version de l'amont :
+>
+> ```bash
+> git remote add upstream https://gitlab.com/rastersoft/desktop-icons-ng.git  # une seule fois
+> git fetch --no-tags upstream
+> git merge upstream/master
+> ```
+>
+> Garder les changements Arrera dans des commits séparés, et mettre à jour la version ci-dessus.
+
 ## What  is it
 
 Desktop Icons NG for GNOME Shell. It is a fork/rewrite of the official 'Desktop Icons' extension,

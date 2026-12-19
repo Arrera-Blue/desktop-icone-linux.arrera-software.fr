@@ -1,7 +1,7 @@
 {
-    "description": "Adds icons to the desktop. Fork de l'extension Desktop Icons NG pour l'environement de bureau d'Arrera Blue",
+    "description": "Adds icons to the desktop. Fork de l'extension Desktop Icons NG de Sergio Costas (rastersoft), https://gitlab.com/rastersoft/desktop-icons-ng, pour l'environnement de bureau d'Arrera Blue",
     "name": "desktop icone",
     "shell-version": ["50", "51"],
     "uuid": "desktop-icone@linux.arrera-software.fr",
-    "url": "https://gitlab.com/rastersoft/desktop-icons-ng"
+    "url": "https://github.com/Arrera-Blue/desktop-icone-linux.arrera-software.fr"
 }

@@ -1,6 +1,6 @@
 Name:           gnome-shell-extension-desktop-icone
 Version:        50
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Adds icons to the desktop (Arrera Blue fork of Desktop Icons NG)
 
 License:        GPL-3.0-or-later
@@ -17,7 +17,11 @@ BuildRequires:  python3
 Requires:       gnome-shell >= 50
 Requires:       gjs
 Requires:       gtk4
-Requires:       gnome-shell-extension-forge
+
+# Même schéma GSettings, même domaine de traduction et même nom D-Bus que
+# l'extension d'origine : les deux ne peuvent pas être installées ensemble.
+Conflicts:      gnome-shell-extension-desktop-icons-ng
+Conflicts:      gnome-shell-extension-ding
 
 %description
 Adds icons to the desktop. Fork de l'extension Desktop Icons NG pour
@@ -34,6 +38,8 @@ l'environnement de bureau d'Arrera Blue.
 
 %install
 %meson_install
+# Fedora utilise SELinux : le profil AppArmor est inutile
+rm -rf %{buildroot}%{_sysconfdir}/apparmor.d
 %find_lang ding
 
 %files -f ding.lang
@@ -41,9 +47,14 @@ l'environnement de bureau d'Arrera Blue.
 %doc README.md HISTORY.md
 %{_datadir}/gnome-shell/extensions/desktop-icone@linux.arrera-software.fr/
 %{_datadir}/glib-2.0/schemas/*.gschema.xml
-%{_sysconfdir}/apparmor.d/*
 
 %changelog
+* Sat Dec 19 2026 Arrera Blue <contact@arrera-software.fr> - 50-3
+- Remove the unneeded dependency on Forge
+- Conflict with the original Desktop Icons NG packages (same schema and D-Bus name)
+- Do not ship the AppArmor profile
+- Point the extension URL to the Arrera repository
+
 * Tue Dec 01 2026 Arrera Blue <contact@arrera-software.fr> - 50-2
 - Handle Forge compatibility directly in emulateX11WindowType.js (prevent always-on-top and hide focus border)
 - Remove obsolete /etc/skel Forge windows.json override

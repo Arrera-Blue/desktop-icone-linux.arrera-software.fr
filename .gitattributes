@@ -1,0 +1,5 @@
+# Fichiers propres à Debian/Ubuntu, gardés pour suivre l'amont mais exclus
+# de l'archive source du RPM (git archive, voir copr_build.sh)
+/debian            export-ignore
+/ubuntu_install.sh export-ignore
+/multipackager.sh  export-ignore
